@@ -1,0 +1,9 @@
+# The rule from the coursework, unchanged.
+alert tcp any any -> any 8080 (msg:"Snort Lab Offset Depth Detection"; content:"XXXXXXXXXXXXXXXX"; offset:14; depth:16; sid:1000000; rev:3;)
+
+# New rules. Each one has captures it must report and captures it must ignore in tests/cases.json.
+alert tcp any any -> any [80,8000,8080,8081] (msg:"Shellshock pattern in a request header"; flow:to_server,established; content:"() {"; content:"|3B|"; distance:0; within:40; pcre:"/^(User-Agent|Referer|Cookie|Accept[\w-]*|Host):[^\r\n]*\(\)\s*\{[^\r\n]*\}?\s*\x3b/mi"; reference:cve,2014-6271; classtype:web-application-attack; sid:1000001; rev:2;)
+alert tcp any any -> any [80,8000,8080,8081] (msg:"Request tries to leave the web folder"; flow:to_server,established; content:"HTTP/1."; pcre:"/^(GET|POST|HEAD) [^\s?]*((\.|%2e){2}(\/|%2f)){2,}/i"; classtype:web-application-attack; sid:1000002; rev:2;)
+alert tcp any any -> any [80,8000,8080,8081] (msg:"Database injection pattern in a request"; flow:to_server,established; content:"HTTP/1."; pcre:"/^(GET|POST) [^\s?]*\?[^\s]*((\+|%20)or(\+|%20)+(\d+)=\5\b|union(\+|%20)+(all(\+|%20)+)?select(\+|%20))/i"; classtype:web-application-attack; sid:1000003; rev:2;)
+alert tcp any any -> any 22 (msg:"Ten SSH connections in a minute from one address"; flow:to_server; flags:S; detection_filter:track by_src, count 9, seconds 60; classtype:attempted-admin; sid:1000004; rev:1;)
+alert icmp any any -> any any (msg:"Oversized ping"; itype:8; dsize:>1000; classtype:policy-violation; sid:1000005; rev:1;)

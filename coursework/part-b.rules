@@ -1,0 +1,1 @@
+alert ip any any -> any any (msg:"Snort Lab Packet Detected"; sid:1000000; rev:1;)

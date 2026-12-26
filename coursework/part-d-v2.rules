@@ -1,0 +1,1 @@
+alert tcp any any -> any 8080 (msg:"Snort Lab HTTP Test Pattern Detected"; content:"XXXXXXXXXXXXXXXX"; sid:1000000; rev:2;)

@@ -1,0 +1,1 @@
+alert tcp any any -> any 8080 (msg:"Snort Lab Offset Depth Detection";content:"XXXXXXXXXXXXXXXX"; offset:14; depth:15; sid:1000000; rev:3;)
